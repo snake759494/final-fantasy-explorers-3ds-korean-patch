@@ -5,8 +5,8 @@
 ## 적용 방법
 1. 아래 해시와 일치하는 **원본 `.3ds`**(복호화된 카트리지 덤프, 1GB)를 준비합니다. CIA나 암호화된 덤프에는 적용할 수 없습니다.
    - PowerShell: `Get-FileHash -Algorithm MD5 -LiteralPath '.\Final Fantasy Explorers (Japan).3ds'`
-2. xdeltaUI 같은 도구로 원본에 `FFExplorers_3DS_KO_v1.0.xdelta` 를 적용합니다.
-   - 명령줄: `xdelta3 -d -s "Final Fantasy Explorers (Japan).3ds" FFExplorers_3DS_KO_v1.0.xdelta "Final Fantasy Explorers (Korean).3ds"`
+2. xdeltaUI 같은 도구로 원본에 `FFExplorers_3DS_KO_v1.1.xdelta` 를 적용합니다.
+   - 명령줄: `xdelta3 -d -s "Final Fantasy Explorers (Japan).3ds" FFExplorers_3DS_KO_v1.1.xdelta "Final Fantasy Explorers (Korean).3ds"`
 3. 만들어진 `.3ds`를 Azahar 등 3DS 에뮬레이터에서 실행합니다.
 
 | 항목 | 값 |
@@ -14,9 +14,9 @@
 | 원본 3DS 크기 | 1,073,741,824 바이트 |
 | 원본 3DS MD5 | `8635aea2d5034d2975df5bbfc7e3c475` |
 | 원본 3DS SHA-256 | `d5058ff6f17669f4f9a9a5322ac058e236eb57b20d40498cf1ddeee4a350abe3` |
-| xdelta SHA-256 | `ce093939d0e2773a81ed9c182e21d716f2028d5e5c4fcba7e67fa2e59b035dec` |
-| 결과 3DS 크기 | 609,488,896 바이트 |
-| 결과 3DS SHA-256 | `148ac2ccd197de8010b44d819bef9e8361861627450d73bc6d75464bd5894b32` |
+| xdelta SHA-256 | `0f7916d5f99b97446b6928ce46fa54ef8e90b4cc298f5be9d5a993bfdbcfac26` |
+| 결과 3DS 크기 | 609,484,800 바이트 |
+| 결과 3DS SHA-256 | `d07917a7c332fa235d66c0a99d77598a3f9383154764dbebddcb448f9db292e2` |
 
 ## 주의
 - 결과 파일은 복호화 상태(NoCrypto)이고 실행 코드(`.code`)를 비압축으로 넣었습니다. **에뮬레이터 기준으로 검증**했으며, 실기(커스텀 펌웨어)에서의 동작은 확인하지 않았습니다.
