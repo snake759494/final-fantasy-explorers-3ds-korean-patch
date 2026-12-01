@@ -1,11 +1,23 @@
 {
- "version": "v1.1",
- "asset": "FFExplorers_3DS_KO_v1.1.xdelta",
+ "version": "v1.2",
+ "asset": "FFExplorers_3DS_KO_v1.2.xdelta",
  "asset_size": 14273093,
  "asset_sha256": "0f7916d5f99b97446b6928ce46fa54ef8e90b4cc298f5be9d5a993bfdbcfac26",
  "source_3ds_size": 1073741824,
  "source_3ds_md5": "8635aea2d5034d2975df5bbfc7e3c475",
  "source_3ds_sha256": "d5058ff6f17669f4f9a9a5322ac058e236eb57b20d40498cf1ddeee4a350abe3",
  "result_3ds_size": 609484800,
- "result_3ds_sha256": "d07917a7c332fa235d66c0a99d77598a3f9383154764dbebddcb448f9db292e2"
+ "result_3ds_sha256": "d07917a7c332fa235d66c0a99d77598a3f9383154764dbebddcb448f9db292e2",
+ "update": {
+  "asset": "FFExplorers_3DS_KO_Update_v1.2.xdelta",
+  "asset_size": 4324313,
+  "asset_sha256": "51289300523133adfe030f226fc150ca3dd3df5314ff504ebcc99a6a63416145",
+  "source_title_id": "0004000E0010E200",
+  "source_version": "2.3.0 (2096)",
+  "source_cia_size": 5354496,
+  "source_cia_md5": "389f2980099d976562136bc0414075d7",
+  "source_cia_sha256": "032d6241c917d953dae92b0487417fb6586cd0e7dec749a8522e1472fc1a5e62",
+  "result_cia_size": 9311232,
+  "result_cia_sha256": "9b6878da0fcc979efcd82e28a397d28d029f82e2ca45896063c0c3f1ac038625"
+ }
 }

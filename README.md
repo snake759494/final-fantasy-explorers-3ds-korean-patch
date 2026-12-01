@@ -5,8 +5,8 @@
 ## 적용 방법
 1. 아래 해시와 일치하는 **원본 `.3ds`**(복호화된 카트리지 덤프, 1GB)를 준비합니다. CIA나 암호화된 덤프에는 적용할 수 없습니다.
    - PowerShell: `Get-FileHash -Algorithm MD5 -LiteralPath '.\Final Fantasy Explorers (Japan).3ds'`
-2. xdeltaUI 같은 도구로 원본에 `FFExplorers_3DS_KO_v1.1.xdelta` 를 적용합니다.
-   - 명령줄: `xdelta3 -d -s "Final Fantasy Explorers (Japan).3ds" FFExplorers_3DS_KO_v1.1.xdelta "Final Fantasy Explorers (Korean).3ds"`
+2. xdeltaUI 같은 도구로 원본에 `FFExplorers_3DS_KO_v1.2.xdelta` 를 적용합니다.
+   - 명령줄: `xdelta3 -d -s "Final Fantasy Explorers (Japan).3ds" FFExplorers_3DS_KO_v1.2.xdelta "Final Fantasy Explorers (Korean).3ds"`
 3. 만들어진 `.3ds`를 Azahar 등 3DS 에뮬레이터에서 실행합니다.
 
 | 항목 | 값 |
@@ -17,6 +17,23 @@
 | xdelta SHA-256 | `0f7916d5f99b97446b6928ce46fa54ef8e90b4cc298f5be9d5a993bfdbcfac26` |
 | 결과 3DS 크기 | 609,484,800 바이트 |
 | 결과 3DS SHA-256 | `d07917a7c332fa235d66c0a99d77598a3f9383154764dbebddcb448f9db292e2` |
+
+## 업데이트 Ver.1.2 (v2.3.0)와 DLC
+업데이트를 설치하면 업데이트 데이터가 메시지·폰트·레이아웃 일부를 덮어써서 일본어로 돌아갑니다. 그래서 업데이트용 패치를 따로 제공합니다.
+1. 위 방법으로 한글 `.3ds`를 만듭니다.
+2. 원본 업데이트 CIA(`0004000E0010E200`, v2.3.0, 아래 해시)에 `FFExplorers_3DS_KO_Update_v1.2.xdelta` 를 적용합니다. 결과물은 **복호화된 한글 업데이트 CIA**입니다.
+   - 명령줄: `xdelta3 -d -s "<원본 업데이트>.cia" FFExplorers_3DS_KO_Update_v1.2.xdelta "Final Fantasy Explorers Update v1.2 (Korean).cia"`
+3. 에뮬레이터에 한글 업데이트 CIA를 설치합니다(일본어 업데이트를 이미 설치했다면 덮어씁니다). 타이틀 화면 오른쪽 아래에 `Ver. 1.2`가 표시됩니다.
+4. DLC(`0004008C0010E200`)에는 글자가 없습니다. 원래 DLC를 그대로 설치하면 됩니다. DLC 아이템·퀘스트 이름은 게임 본편과 업데이트의 메시지에 들어 있어 이미 한글입니다.
+
+| 항목 | 값 |
+| --- | --- |
+| 원본 업데이트 CIA 크기 | 5,354,496 바이트 |
+| 원본 업데이트 CIA MD5 | `389f2980099d976562136bc0414075d7` |
+| 원본 업데이트 CIA SHA-256 | `032d6241c917d953dae92b0487417fb6586cd0e7dec749a8522e1472fc1a5e62` |
+| 업데이트 xdelta SHA-256 | `51289300523133adfe030f226fc150ca3dd3df5314ff504ebcc99a6a63416145` |
+| 결과 업데이트 CIA 크기 | 9,311,232 바이트 |
+| 결과 업데이트 CIA SHA-256 | `9b6878da0fcc979efcd82e28a397d28d029f82e2ca45896063c0c3f1ac038625` |
 
 ## 주의
 - 결과 파일은 복호화 상태(NoCrypto)이고 실행 코드(`.code`)를 비압축으로 넣었습니다. **에뮬레이터 기준으로 검증**했으며, 실기(커스텀 펌웨어)에서의 동작은 확인하지 않았습니다.

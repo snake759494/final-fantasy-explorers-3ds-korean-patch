@@ -29,3 +29,10 @@
    - `python tools/rebuild_mov.py <원본 moflex> work/op_00_ko.moflex <출력…>` 으로 영상을 다시 조립합니다.
 5. 빌드: `python tools/final.py` → `Final Fantasy Explorers (Korean).3ds`
 6. 차분: `xdelta3 -e -s 원본.3ds 한글.3ds 패치.xdelta` (압축 옵션 없이)
+
+## 업데이트(v2.3.0) 한글 CIA
+1. 원본 업데이트 CIA를 복호화해 NCCH를 얻습니다(예: Batch CIA 3DS Decryptor의 `decrypt.exe` → `upd.0.ncch`, `upd.1.ncch`).
+2. `python tools/xn.py upd.0.ncch upd/u0` 로 ExeFS/RomFS를 풀고, `blztool dec upd/u0/romfs upd/udec` 로 압축을 풉니다.
+3. 원본 `.3ds`와 한글 `.3ds`에서도 같은 파일을 `jp/dec`, `ko/dec`에 풀어 둡니다.
+4. `python tools/upd_build.py`: 업데이트 메시지 중 본편과 같은 문장은 한글판에서 가져오고, 바뀐 문장은 `upd_ko.json`(저장소 미포함)으로 채웁니다. 레이아웃·폰트·인사말도 바꿔 `upd/upd_ko.0.ncch`를 만듭니다.
+5. `makerom -f cia -ignoresign -target p -i upd/upd_ko.0.ncch:0:2 -i upd.1.ncch:1:1 -ver 2096 -o upd_ko.cia`
